@@ -7,7 +7,8 @@ namespace App\Domains\Core\Http\Controllers;
 use App\Domains\Core\Models\Program;
 use App\Http\Controllers\Controller;
 use App\Domains\Core\Models\Department;
-use App\Domains\Core\Http\Requests\ProgramRequest;
+ 
+use App\Domains\Core\Http\Requests\DepartmentRequest;
 
 class DepartmentController extends Controller
 {
@@ -21,11 +22,30 @@ class DepartmentController extends Controller
     public function index()
     {
         $programs = Program::with('department')->get();
-        return view($this->viewPath . '.index', compact('programs'));
+
+ 
+        return view($this->viewPath . '.index');
     }
 
     public function create()
     {
         return view($this->viewPath . '.index');
+    }
+
+    public function store(DepartmentRequest $request)
+    {
+        try {
+            $data = $request->all();
+            Department::create($data);
+
+            return redirect()
+                ->route('departments.index')
+                ->with('message', class_basename($this->model) . ' created successfully.');
+        } catch (\Exception $e) {
+            return redirect()
+                ->back()
+                ->withInput()
+                ->with('error', class_basename($this->model) . ' already exits.' . $e->getMessage());
+        }
     }
 }

@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class ProgramBudget extends Model
 {
     protected $fillable = [
-        'program_id','fiscal_year',
+        'program_id','fiscal_year', 'fiscal_code',
         'allocated_budget','revised_budget','expenditure',
     ];
 

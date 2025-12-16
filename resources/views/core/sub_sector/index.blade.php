@@ -67,7 +67,7 @@
                                     <select name="sector_id" id="sector_reference" class="form-control">
                                         <option selected value="">--Select Option--</option>
                                         @foreach ($sectors as $sectors)
-                                            <option value="{{ $sectors['id'] }}">{{ $sectors['name_en'] }}
+                                            <option value="{{ $sectors['id'] }}">{{ $sectors['name_ne'] }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -78,11 +78,11 @@
                             </div>
                             <div class="col-lg-12">
                                 <div class="form-group">
-                                    <label for="name_en">English Name</label>
+                                    <label for="name_en">Upa Chhetra</label>
                                     <select name="name_en" id="name_en" class="form-control">
                                         <option selected value="">--Select Option--</option>
                                         @foreach ($sub_sectors as $sub_sector)
-                                            <option value="{{ $sub_sector['name_en'] }}">{{ $sub_sector['name_en'] }}
+                                            <option value="{{ $sub_sector['name_en'] }}">{{ $sub_sector['name_ne'] }}
                                             </option>
                                         @endforeach
                                     </select>

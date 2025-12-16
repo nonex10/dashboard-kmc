@@ -23,6 +23,10 @@ public function up(): void
         $table->string('goal_code')->nullable();   // e.g. 11
         $table->string('target_code')->nullable(); // e.g. 11.5
 
+
+
+
+        
         // Units and direction
         $table->string('unit')->nullable();         // %, score, ratio
         $table->boolean('higher_is_better')->default(true);
@@ -32,6 +36,20 @@ public function up(): void
         $table->unique(['source_type', 'code']);
     });
 }
+
+
+// [
+//     'source_type'      => 'SDG',
+//     'code'             => '11.5.1',
+//     'short_name'       => 'Disaster mortality rate',
+//     'description'      => 'Deaths and affected persons due to disasters per 100,000 population',
+//     'goal_code'        => '11',
+//     'target_code'      => '11.5',
+//     'unit'             => 'per 100,000 population',
+//     'higher_is_better' => false,
+// ]
+
+
 
 
     /**

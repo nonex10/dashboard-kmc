@@ -45,7 +45,7 @@
 
                             <div class="col-lg-12">
                                 <div class="form-group">
-                                    <label for="name_en">English Name</label>
+                                    <label for="name_en">Karyakram Name</label>
                                     <input type="text" class="form-control" id="name_en" name="name_en"
                                         placeholder="English Name">
                                     @error('name_en')

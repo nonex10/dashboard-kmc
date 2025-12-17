@@ -104,6 +104,28 @@
                         </div>
                     </div>
                 </div>
+                <div class="col-lg-7">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>S.No</th>
+                                <th>Department Name</th>
+                                <th>Department Name</th>
+                                
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($departments as $department)
+                                <tr>
+                                    <td>{{ $loop->iteration }}</td>
+                                    <td>{{ $department['name_en'] }}</td>
+                                    <td>{{ $department['name_ne'] }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+
+                </div>
             </div>
            </form>
         </div>

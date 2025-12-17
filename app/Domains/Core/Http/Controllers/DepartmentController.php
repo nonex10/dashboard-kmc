@@ -23,13 +23,18 @@ class DepartmentController extends Controller
     {
         $programs = Program::with('department')->get();
 
+        $departments = Department::get();
  
-        return view($this->viewPath . '.index');
+        return view($this->viewPath . '.index', compact('departments', 'programs'));
     }
 
     public function create()
     {
-        return view($this->viewPath . '.index');
+        $programs = Program::with('department')->get();
+
+        $departments = Department::get();
+ 
+        return view($this->viewPath . '.index', compact('git', 'programs'));
     }
 
     public function store(DepartmentRequest $request)

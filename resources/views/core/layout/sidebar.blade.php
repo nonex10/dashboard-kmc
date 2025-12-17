@@ -13,7 +13,7 @@
 
             <!-- Nav Item - Dashboard -->
             <li class="nav-item active">
-                <a class="nav-link" href="index.html">
+                <a class="nav-link" href="{{ route('dashboard') }}">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
                     <span>Dashboard</span></a>
             </li>
@@ -81,6 +81,90 @@
                         <h6 class="collapse-header">Main Program Components:</h6>
                         <a class="collapse-item" href="{{ route('main-programs.create') }}">Create New</a>
                         <a class="collapse-item" href="{{ route('main-programs.index') }}">List View</a>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item"> 
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseprograms"
+                    aria-expanded="true" aria-controls="collapseprograms">
+                    <i class="fas fa-fw fa-cog"></i>
+                    <span>Program</span>
+                </a>
+                <div id="collapseprograms" class="collapse" aria-labelledby="headingprograms" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Main Program Components:</h6>
+                        <a class="collapse-item" href="{{ route('programs.create') }}">Create New</a>
+                        <a class="collapse-item" href="{{ route('programs.index') }}">List View</a>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item"> 
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapse-program-budgets"
+                    aria-expanded="true" aria-controls="collapse-program-budgets">
+                    <i class="fas fa-fw fa-cog"></i>
+                    <span>Program Budgets</span>
+                </a>
+                <div id="collapse-program-budgets" class="collapse" aria-labelledby="heading-program-budgets" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Program Budgets Components:</h6>
+                        <a class="collapse-item" href="{{ route('program-budgets.create') }}">Create New</a>
+                        <a class="collapse-item" href="{{ route('program-budgets.index') }}">List View</a>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item"> 
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapse-Indicator"
+                    aria-expanded="true" aria-controls="collapse-Indicator">
+                    <i class="fas fa-fw fa-cog"></i>
+                    <span>Indicator</span>
+                </a>
+                <div id="collapse-Indicator" class="collapse" aria-labelledby="heading-Indicator" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Indicator Components:</h6>
+                        <a class="collapse-item" href="{{ route('indicators.create') }}">Create New</a>
+                        <a class="collapse-item" href="{{ route('indicators.index') }}">List View</a>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item"> 
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapse-ProgramIndicatorLink"
+                    aria-expanded="true" aria-controls="collapse-ProgramIndicatorLink">
+                    <i class="fas fa-fw fa-cog"></i>
+                    <span>Program Indicator Link</span>
+                </a>
+                <div id="collapse-ProgramIndicatorLink" class="collapse" aria-labelledby="heading-ProgramIndicatorLink" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Indicator Components:</h6>
+                        <a class="collapse-item" href="{{ route('program-indicator-links.create') }}">Create New</a>
+                        <a class="collapse-item" href="{{ route('program-indicator-links.index') }}">List View</a>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item"> 
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapse-evaluations"
+                    aria-expanded="true" aria-controls="collapse-evaluations">
+                    <i class="fas fa-fw fa-cog"></i>
+                    <span>Evaluations</span>
+                </a>
+                <div id="collapse-evaluations" class="collapse" aria-labelledby="heading-evaluations" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Indicator Components:</h6>
+                        <a class="collapse-item" href="{{ route('evaluations.create') }}">Create New</a>
+                        <a class="collapse-item" href="{{ route('evaluations.index') }}">List View</a>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item"> 
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapse-kpi-snapshots"
+                    aria-expanded="true" aria-controls="collapse-kpi-snapshots">
+                    <i class="fas fa-fw fa-cog"></i>
+                    <span>Kpi Snapshots</span>
+                </a>
+                <div id="collapse-kpi-snapshots" class="collapse" aria-labelledby="heading-kpi-snapshots" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Indicator Components:</h6>
+                        <a class="collapse-item" href="{{ route('kpi-snapshots.create') }}">Create New</a>
+                        <a class="collapse-item" href="{{ route('kpi-snapshots.index') }}">List View</a>
                     </div>
                 </div>
             </li>

@@ -28,4 +28,11 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('main-programs', \App\Domains\Core\Http\Controllers\MainProgramController::class)->names('main-programs');
 });
 
+
+Route::get('frontend', function(){
+    retrun view('core_frontend.index');
+     return view('core_frontend.index');
+});
+
+
 require __DIR__ . '/auth.php';

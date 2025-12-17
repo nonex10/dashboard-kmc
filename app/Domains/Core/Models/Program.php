@@ -12,12 +12,12 @@ use Illuminate\Database\Eloquent\Model;
 use App\Domains\Core\Models\KpiSnapshot;
 use App\Domains\Core\Models\MainProgram;
 use App\Domains\Core\Models\ProgramBudget;
-use Illuminate\Database\Eloquent\SoftDeletes;
+// use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Domains\Core\Models\ProgramIndicatorLink;
 
 class Program extends Model
 {
-    use SoftDeletes;
+    // use SoftDeletes;
 
     protected $fillable = [
         'department_id','sector_id','sub_sector_id','main_program_id',

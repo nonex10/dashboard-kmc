@@ -38,6 +38,7 @@
             <form action="{{ route('sectors.store') }}" method="POST">
                 @csrf
                 <div class="row">
+
                     <div class="col-lg-5">
                         <div class="row">
                             <div class="col-lg-12">
@@ -90,6 +91,28 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="col-lg-7">
+                        <table class="table table-bordered table-striped">
+                            <thead>
+                                <tr>
+                                    <th style="width: 60px;">S.No</th>
+                                    <th>Sector Name (English)</th>
+                                    <th>Sector Name (Nepali)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($sectors as $sector)
+                                    <tr>
+                                        <td>{{ $loop->iteration }}</td>
+                                        <td>{{ $sector['name_en'] }}</td>
+                                        <td>{{ $sector['name_ne'] }}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+
                 </div>
             </form>
         </div>
@@ -121,3 +144,4 @@
         });
     </script>
 @endpush
+ 

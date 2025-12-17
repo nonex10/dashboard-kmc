@@ -44,6 +44,7 @@
                                     </select>
                                 </div>
                             </div>
+                            
                             <div class="col-lg-12">
                                 <div class="form-group">
                                     <label for="allocated_budget">Allocated Budget</label>
@@ -52,15 +53,7 @@
                                     @error('allocated_budget')
                                         <span class="text-danger">{{ $message }}</span>
                                     @enderror
-                                </div>
-                            </div>
-                            <div class="col-lg-12">
-                                <div class="form-group">
-                                    <label for="revised_budget">Revised Budget</label>
-                                    <input type="number" name="revised_budget" class="form-control" min="0"
-                                        id="revised_budget" step="0.01" placeholder="Leave empty if not revised">
-                                </div>
-                            </div>
+                        
                             <div class="col-lg-12">
                                 <div class="form-group">
                                     <label for="expenditure">Expenditure</label>

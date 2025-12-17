@@ -20,8 +20,22 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware(['auth'])->group(function () {
-    Route::get('/dashboard', [DashboardController::class, 'budgetGapIndex'])
-        ->name('dashboard');
+    // Dashboard front page (all departments)
+    Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
+
+    // Department detail page
+    Route::get('/departments/{id}', [DepartmentController::class, 'show'])->name('departments.show');
+});
+
+
+Route::middleware(['auth'])->group(function () {
+    // Route::get('/dashboard', [DashboardController::class, 'departmentDashboard'])
+    // ->name('dashboard');
+    // Route::get('/dashboard', [DashboardController::class, 'departmentDashboard']);
+    // use App\Domains\Core\Http\Controllers\DashboardController;
+
+    Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
+
     Route::resource('departments', DepartmentController::class)->names('departments');
     Route::resource('sectors', \App\Domains\Core\Http\Controllers\SectorController::class)->names('sectors');
     Route::resource('sub-sectors', \App\Domains\Core\Http\Controllers\SubSectorController::class)->names('sub-sectors');
@@ -33,12 +47,6 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('evaluations', \App\Domains\Core\Http\Controllers\EvaluationController::class)->names('evaluations');
     Route::resource('kpi-snapshots', \App\Domains\Core\Http\Controllers\KpiSnapshotController::class)->names('kpi-snapshots');
 
-});
-
-
-Route::get('frontend', function(){
-    retrun view('core_frontend.index');
-     return view('core_frontend.index');
 });
 
 

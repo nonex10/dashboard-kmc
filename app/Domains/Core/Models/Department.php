@@ -20,3 +20,4 @@ class Department extends Model
         return $this->hasMany(MainProgram::class);
     }
 }
+

@@ -1,48 +1,30 @@
+
 @extends('core.layout.app')
 
 @section('content')
-    <!-- Page Heading -->
-    <div class="d-sm-flex align-items-center justify-content-between mb-4">
-        <h1 class="h3 mb-0 text-gray-800">Dashboard</h1>
-        <a href="#" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm"><i
-                class="fas fa-download fa-sm text-white-50"></i> Generate Report</a>
-    </div>
+<div class="container-fluid" style="font-family: 'Times New Roman', Times, serif;">
+    <h1 class="h3 mb-4 text-gray-800">Departments Dashboard</h1>
 
-    <!-- Content Row -->
     <div class="row">
-
-           <div class="col-lg-12">
-            <h5>Program Budget Gap (FY: {{ $fiscalCode }})</h5>
-
-<table class="table table-bordered table-sm">
-    <thead>
-        <tr>
-            <th>#</th>
-            <th>Program</th>
-            <th>Allocated</th>
-            <th>Revised</th>
-            <th>Effective</th>
-            <th>Expenditure</th>
-            <th>Gap</th>
-            <th>Utilization %</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach($rows as $i => $r)
-            <tr>
-                <td>{{ $i+1 }}</td>
-                <td>{{ $r->name_ne ?? $r->name_en }}</td>
-                <td>{{ number_format((float)($r->allocated_budget ?? 0), 2) }}</td>
-                <td>{{ $r->revised_budget === null ? '-' : number_format((float)$r->revised_budget, 2) }}</td>
-                <td>{{ number_format((float)($r->effective_budget ?? 0), 2) }}</td>
-                <td>{{ number_format((float)($r->expenditure ?? 0), 2) }}</td>
-                <td><strong>{{ number_format((float)($r->budget_gap ?? 0), 2) }}</strong></td>
-                <td>{{ number_format((float)($r->utilization_percent ?? 0), 2) }}%</td>
-            </tr>
+        @foreach($departments as $department)
+            <div class="col-xl-3 col-md-4 col-sm-6 mb-4">
+                <a href="{{ route('departments.show', $department->id) }}" class="text-decoration-none">
+                    <div class="card shadow h-100 py-2 border-left-primary">
+                        <div class="card-body text-center">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                {{ $department['code'] ?? $department->code }}
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                {{ $department['name_en'] ?? $department->name_en }}
+                            </div>
+                            <div class="text-muted small">
+                                {{ $department['name_ne'] ?? $department->name_ne }}
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
         @endforeach
-    </tbody>
-</table>
-
-           </div>
     </div>
+</div>
 @endsection

@@ -2,12 +2,10 @@
 
 namespace App\Domains\Core\Http\Controllers;
 
- 
- 
-use App\Domains\Core\Models\Sector;         
+use App\Domains\Core\Models\Sector;
+use App\Domains\Core\Models\Program;   // <- ADD THIS
 use App\Http\Controllers\Controller;
 use App\Domains\Core\Http\Requests\SectorRequest;
-
 
 class SectorController extends Controller
 {
@@ -20,15 +18,22 @@ class SectorController extends Controller
 
     public function index()
     {
+        $sectors= Sector::get();
         // $programs = Program::with('department')->get();
+        // $programs = Program::get();
+        return view($this->viewPath . '.index', compact(  'sectors'));
 
  
-        return view($this->viewPath . '.index');
+        // return view($this->viewPath . '.index');
     }
 
     public function create()
-    {
-        return view($this->viewPath . '.index');
+    {   
+        $programs = Program::get();
+        $sectors = Sector::get();
+        return view($this->viewPath . '.index', compact('sectors', 'programs'));
+    
+        // return view($this->viewPath . '.index');
     }
 
     public function store(SectorRequest $request)
